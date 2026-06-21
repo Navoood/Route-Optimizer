@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches
+.pytest_cache/
+.streamlit/
+
+# Environments
+.venv/
+venv/
+ENV/
+
+# Databases and Local Cache Data
+routes_cache.db
+bengaluru_map.osm
+bengaluru_map_test.osm
+osrm_data/
+
+# Generated deliverables / reports
+*.pdf
+*.xlsx
+trip_sheet_route_*.pdf
+manifest_route_*.xlsx
+
+# Scratch directory
+scratch/

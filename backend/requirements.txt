@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pandas
+openpyxl
+sqlalchemy
+selenium
+webdriver-manager
+ortools
+requests
+python-multipart

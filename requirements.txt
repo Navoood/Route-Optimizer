@@ -1,0 +1,12 @@
+streamlit
+streamlit-folium
+folium
+pandas
+openpyxl
+selenium
+webdriver-manager
+ortools
+pyroutelib3
+reportlab
+sqlalchemy
+requests

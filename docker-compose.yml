@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  osrm:
+    image: osrm/osrm-routed:latest
+    container_name: osrm_routed
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./osrm_data:/data
+    command: osrm-routed --algorithm mld /data/karnataka-latest.osrm
+    restart: always
