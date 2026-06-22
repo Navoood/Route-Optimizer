@@ -417,7 +417,7 @@ if st.session_state.raw_df is not None:
                     )
                     
         # 2. Metric calculation
-        total_stops_count = len(opt_stops) - 2
+        total_stops_count = len(opt_stops) - 1
         total_distance = opt_stops[-1]["cumulative_distance_km"]
         
         # 3. Layout: Left = Folium Map, Right = Stats and sequence table

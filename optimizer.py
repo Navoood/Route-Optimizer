@@ -34,8 +34,12 @@ def solve_tsp(distance_matrix: list[list[float]]) -> list[int]:
     # Set search parameters
     search_parameters = pywrapcp.DefaultRoutingSearchParameters()
     search_parameters.first_solution_strategy = (
-        routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
+        routing_enums_pb2.FirstSolutionStrategy.PARALLEL_CHEAPEST_INSERTION
     )
+    search_parameters.local_search_metaheuristic = (
+        routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
+    )
+    search_parameters.time_limit.seconds = 15
 
     # Solve TSP
     solution = routing.SolveWithParameters(search_parameters)
@@ -84,13 +88,13 @@ def optimize_route_details(stops: list[dict], progress_placeholder=None, force_f
         })
         
     num_nodes = len(nodes)
-    distance_matrix = [[0.0] * num_nodes for _ in range(num_nodes)]
+    distance_matrix = [[0] * num_nodes for _ in range(num_nodes)]
     geometry_segments = {}
     
     total_pairs = num_nodes * (num_nodes - 1)
     count = 0
     
-    # 2. Build Distance matrix
+    # 2. Build Distance matrix (rounded integer meters)
     for i in range(num_nodes):
         for j in range(num_nodes):
             if i == j:
@@ -103,7 +107,7 @@ def optimize_route_details(stops: list[dict], progress_placeholder=None, force_f
                 force_fallback=force_fallback
             )
             
-            distance_matrix[i][j] = dist
+            distance_matrix[i][j] = int(round(dist))
             geometry_segments[(i, j)] = geom
             
             count += 1
@@ -111,8 +115,16 @@ def optimize_route_details(stops: list[dict], progress_placeholder=None, force_f
                 pct = int((count / total_pairs) * 100)
                 progress_placeholder.text(f"Computing road network paths: {pct}% complete ({count}/{total_pairs} paths)")
 
+    # Apply the "Free Return" Hack (Open-Loop Routing)
+    for i in range(num_nodes):
+        distance_matrix[i][0] = 0
+
     # 3. Solve the TSP Optimization
     optimized_sequence = solve_tsp(distance_matrix)
+    
+    # Drop the final return leg to Node 0 for open-loop routing
+    if len(optimized_sequence) > 1 and optimized_sequence[-1] == 0:
+        optimized_sequence = optimized_sequence[:-1]
     
     # 4. Calculate cumulative statistics
     cumulative_distance_m = 0.0

@@ -76,7 +76,7 @@ def generate_pdf_trip_sheet(optimized_stops: list[dict], route_id: str) -> bytes
     story.append(Paragraph(f"Driver Trip Sheet - Route {route_id}", title_style))
     story.append(Paragraph(
         f"Generated: {datetime.datetime.now().strftime('%d-%b-%Y %I:%M %p')} | "
-        f"Total Stops: {len(optimized_stops) - 2} (Loop)", 
+        f"Total Stops: {len(optimized_stops) - 1}", 
         meta_style
     ))
     

@@ -55,7 +55,7 @@ def run_tests():
     print(f"OK: Snapped route / fallback computed: {dist_m/1000.0:.2f} km, {dur_s/60.0:.2f} mins.")
 
     # 5. Test TSP Solver
-    print("\n[Test 5] Testing OR-Tools TSP Optimization (Depot-Restricted Closed Loop)...")
+    print("\n[Test 5] Testing OR-Tools TSP Optimization (Depot-Restricted Open Loop)...")
     mock_stops = [
         {"customer_name": "Customer A", "mobile_number": "9999911111", "address": "Electronic City Phase 1", "pin_code": "560100", "invoice_number": "INV-101", "latitude": 12.8452, "longitude": 77.6631},
         {"customer_name": "Customer B", "mobile_number": "9999922222", "address": "HSR Layout Sector 2", "pin_code": "560102", "invoice_number": "INV-102", "latitude": 12.9118, "longitude": 77.6387},
@@ -66,15 +66,15 @@ def run_tests():
     opt_stops, full_path = optimize_route_details(mock_stops, force_fallback=True)
     
     # 5.1 Verify starting and ending node
-    assert len(opt_stops) == len(mock_stops) + 2, f"Sequence length mismatch: expected {len(mock_stops)+2}, got {len(opt_stops)}"
+    assert len(opt_stops) == len(mock_stops) + 1, f"Sequence length mismatch: expected {len(mock_stops)+1}, got {len(opt_stops)}"
     assert opt_stops[0]["is_warehouse"] == True and opt_stops[0]["sequence_number"] == 0, "First stop is not Depot Node 0!"
-    assert opt_stops[-1]["is_warehouse"] == True and opt_stops[-1]["sequence_number"] == len(opt_stops) - 1, "Last stop is not Depot Node Return!"
+    assert opt_stops[-1]["is_warehouse"] == False, "Last stop should be a customer stop (open loop)!"
     
     # 5.2 Verify sequence numbers
     for i, s in enumerate(opt_stops):
         assert s["sequence_number"] == i, f"Sequence number mismatch at index {i}!"
         
-    print("OK: Closed-loop TSP solver verified. Route departs Warehouse, visits all stops, and returns.")
+    print("OK: Open-loop TSP solver verified. Route departs Warehouse and ends at the last customer stop.")
 
     # 6. Test Exporter Deliverables
     print("\n[Test 6] Testing Report Generation (PDF Trip Sheets & Excel Manifests)...")
