@@ -122,9 +122,8 @@ def optimize_route_details(stops: list[dict], progress_placeholder=None, force_f
     # 3. Solve the TSP Optimization
     optimized_sequence = solve_tsp(distance_matrix)
     
-    # Drop the final return leg to Node 0 for open-loop routing
-    if len(optimized_sequence) > 1 and optimized_sequence[-1] == 0:
-        optimized_sequence = optimized_sequence[:-1]
+    # CRITICAL: Before you map these indices to the optimized_stops list, you MUST explicitly slice off the final node
+    route_sequence = optimized_sequence[:-1]
     
     # 4. Calculate cumulative statistics
     cumulative_distance_m = 0.0
@@ -132,12 +131,12 @@ def optimize_route_details(stops: list[dict], progress_placeholder=None, force_f
     optimized_stops = []
     full_route_path = []
     
-    for idx, seq_node in enumerate(optimized_sequence):
+    for idx, seq_node in enumerate(route_sequence):
         stop_details = dict(nodes[seq_node])
         stop_details["sequence_number"] = idx
         
         if idx > 0:
-            prev_node = optimized_sequence[idx - 1]
+            prev_node = route_sequence[idx - 1]
             seg_dist = distance_matrix[prev_node][seq_node]
             
             cumulative_distance_m += seg_dist

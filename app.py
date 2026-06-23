@@ -20,49 +20,188 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom premium flat styling for clean modern enterprise look
-st.markdown("""
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
-        
-        html, body, [class*="css"] {
-            font-family: 'Outfit', sans-serif;
-        }
-        
-        .metric-card {
-            background: #FFFFFF;
-            border-radius: 6px;
-            padding: 1.2rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-            border: 1px solid #E5E7EB;
-            text-align: center;
-        }
-        
-        .metric-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #1F2937;
-        }
-        
-        .metric-label {
-            font-size: 0.8rem;
-            color: #4B5563;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-top: 0.2rem;
-        }
-        
-        .flag-box-outside {
-            background-color: #FEE2E2;
-            border-left: 4px solid #EF4444;
-            color: #991B1B;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            margin: 0.25rem 0;
-            font-size: 0.85rem;
-        }
-    </style>
-""", unsafe_allow_html=True)
+# Custom dynamic styling block (Light/Dark Mode toggle)
+is_dark_mode = st.sidebar.toggle("🌙 Dark Mode", value=False)
+
+if is_dark_mode:
+    st.markdown("""
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+            
+            html, body, [class*="css"], .stApp {
+                font-family: 'Outfit', sans-serif;
+                background-color: #0E1117 !important;
+                color: #FFFFFF !important;
+            }
+            
+            h1, h2, h3, h4, h5, h6, p, label, .stMarkdown, span, div, li, [data-testid="stHeader"] {
+                color: #FFFFFF !important;
+            }
+            
+            [data-testid="stSidebar"] {
+                background-color: #161B22 !important;
+                border-right: 1px solid #30363D !important;
+            }
+            
+            [data-testid="stSidebar"] * {
+                color: #FFFFFF !important;
+            }
+            
+            .metric-card {
+                background: #1F2937 !important;
+                border-radius: 6px;
+                padding: 1.2rem;
+                box-shadow: none !important;
+                border: none !important;
+                text-align: center;
+            }
+            
+            .metric-value {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: #3B82F6 !important;
+            }
+            
+            .metric-label {
+                font-size: 0.8rem;
+                color: #9CA3AF !important;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-top: 0.2rem;
+            }
+            
+            .route-text-card {
+                color: #FFFFFF !important;
+                font-size: 0.95rem;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #30363D;
+            }
+            
+            .badge-unprocessed {
+                background-color: #3B82F6 !important;
+                color: white !important;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                display: inline-block;
+                margin-left: 8px;
+            }
+            
+            .badge-optimized {
+                background-color: #10B981 !important;
+                color: white !important;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                display: inline-block;
+                margin-left: 8px;
+            }
+            
+            .flag-box-outside {
+                background-color: #2D1D1D !important;
+                border-left: 4px solid #EF4444 !important;
+                color: #F87171 !important;
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+                margin: 0.25rem 0;
+                font-size: 0.85rem;
+            }
+            
+            /* Transparent containers for Streamlit elements to integrate with dark mode */
+            [data-testid="stExpander"], [data-testid="stForm"], .element-container {
+                background-color: transparent !important;
+            }
+        </style>
+    """, unsafe_allow_html=True)
+else:
+    st.markdown("""
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+            
+            html, body, [class*="css"], .stApp {
+                font-family: 'Outfit', sans-serif;
+                background-color: #FFFFFF !important;
+                color: #1F2937 !important;
+            }
+            
+            h1, h2, h3, h4, h5, h6, p, label, .stMarkdown, span, div, li, [data-testid="stHeader"] {
+                color: #1F2937 !important;
+            }
+            
+            [data-testid="stSidebar"] {
+                background-color: #F3F4F6 !important;
+                border-right: 1px solid #E5E7EB !important;
+            }
+            
+            [data-testid="stSidebar"] * {
+                color: #1F2937 !important;
+            }
+            
+            .metric-card {
+                background: #F9FAFB !important;
+                border-radius: 6px;
+                padding: 1.2rem;
+                box-shadow: none !important;
+                border: none !important;
+                text-align: center;
+            }
+            
+            .metric-value {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: #1F2937 !important;
+            }
+            
+            .metric-label {
+                font-size: 0.8rem;
+                color: #4B5563 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-top: 0.2rem;
+            }
+            
+            .route-text-card {
+                color: #1F2937 !important;
+                font-size: 0.95rem;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #E5E7EB;
+            }
+            
+            .badge-unprocessed {
+                background-color: #2563EB !important;
+                color: white !important;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                display: inline-block;
+                margin-left: 8px;
+            }
+            
+            .badge-optimized {
+                background-color: #10B981 !important;
+                color: white !important;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                display: inline-block;
+                margin-left: 8px;
+            }
+            
+            .flag-box-outside {
+                background-color: #FEE2E2 !important;
+                border-left: 4px solid #EF4444 !important;
+                color: #991B1B !important;
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+                margin: 0.25rem 0;
+                font-size: 0.85rem;
+            }
+        </style>
+    """, unsafe_allow_html=True)
 
 # Main Application Title
 st.title("🚚 Project Zero-API Logistics")
@@ -183,8 +322,9 @@ def find_header_row_and_clean(df):
     return df
 
 # Step 1: Upload manifest file
-st.markdown("### 📂 Ingest Manifest Excel / CSV")
-uploaded_file = st.file_uploader("Upload customer dispatch manifest sheet (CSV, XLSX, XLS)", type=["csv", "xlsx", "xls"])
+with st.container():
+    st.markdown("### 📂 Ingest Manifest Excel / CSV")
+    uploaded_file = st.file_uploader("Upload customer dispatch manifest sheet (CSV, XLSX, XLS)", type=["csv", "xlsx", "xls"])
 
 if uploaded_file is not None:
     try:
@@ -271,49 +411,35 @@ if st.session_state.raw_df is not None:
     route_ids = [str(r) for r in raw_df["Route ID"].unique() if r is not None and str(r).strip() != ""]
     route_ids = sorted(route_ids)
     
-    st.markdown("---")
-    st.markdown("### 🔀 Route Selection Dashboard")
-    
-    # Render Route Cards
-    cols_per_row = 4
-    for idx in range(0, len(route_ids), cols_per_row):
-        row_routes = route_ids[idx:idx+cols_per_row]
-        cols = st.columns(cols_per_row)
-        for c_idx, r_id in enumerate(row_routes):
-            stops_count = len(raw_df[raw_df["Route ID"].astype(str) == r_id])
-            
-            # Badge status
-            status_badge = "⏳ Unprocessed"
-            badge_color = "#3B82F6" # Blue
-            if r_id in st.session_state.geocoded_routes:
-                status_badge = "✅ Optimized"
-                badge_color = "#10B981" # Green
+    with st.container():
+        st.markdown("---")
+        st.markdown("### 🔀 Route Selection Dashboard")
+        
+        # Render Route Cards
+        cols_per_row = 4
+        for idx in range(0, len(route_ids), cols_per_row):
+            row_routes = route_ids[idx:idx+cols_per_row]
+            cols = st.columns(cols_per_row)
+            for c_idx, r_id in enumerate(row_routes):
+                stops_count = len(raw_df[raw_df["Route ID"].astype(str) == r_id])
                 
-            with cols[c_idx]:
-                st.markdown(f"""
-                    <div style="
-                        background: #FFFFFF;
-                        border-radius: 6px;
-                        padding: 1rem;
-                        border: 1px solid #E5E7EB;
-                        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-                        margin-bottom: 1rem;
-                    ">
-                        <div style="font-size: 1rem; font-weight: 700; color: #1F2937; margin-bottom: 0.5rem;">Route: {r_id} | {stops_count} Stops</div>
-                        <div style="
-                            font-size: 0.75rem;
-                            font-weight: 600;
-                            color: white;
-                            background-color: {badge_color};
-                            padding: 2px 6px;
-                            border-radius: 4px;
-                            display: inline-block;
-                        ">{status_badge}</div>
-                    </div>
-                """, unsafe_allow_html=True)
+                # Badge status
+                status_badge = "⏳ Unprocessed"
+                if r_id in st.session_state.geocoded_routes:
+                    status_badge = "✅ Optimized"
+                    
+                badge_class = "badge-optimized" if r_id in st.session_state.geocoded_routes else "badge-unprocessed"
                 
-    # Select route dropdown
-    selected_route_id = st.selectbox("Select Route ID to View and Optimize", route_ids)
+                with cols[c_idx]:
+                    st.markdown(f"""
+                        <div class="route-text-card">
+                            <span><b>Route: {r_id}</b> | {stops_count} Stops</span>
+                            <span class="{badge_class}">{status_badge}</span>
+                        </div>
+                    """, unsafe_allow_html=True)
+                    
+        # Select route dropdown
+        selected_route_id = st.selectbox("Select Route ID to View and Optimize", route_ids)
     
     # Filter stops for the selected route
     route_df = raw_df[raw_df["Route ID"].astype(str) == selected_route_id].copy()
@@ -405,173 +531,174 @@ if st.session_state.raw_df is not None:
     if selected_route_id in st.session_state.geocoded_routes:
         opt_stops, path_coords = st.session_state.geocoded_routes[selected_route_id]
         
-        # 1. Bounding box coordinates validation
-        outside_beng = [s for s in opt_stops if not s.get("is_warehouse", False) and not s.get("is_bengaluru", True)]
-        if outside_beng:
-            st.warning(f"🚨 Found {len(outside_beng)} address coordinates outside the Bengaluru Bounding Box for this route!")
-            with st.expander("Show Out-Of-Bounds Addresses"):
-                for row in outside_beng:
-                    st.markdown(
-                        f'<div class="flag-box-outside"><b>{row["customer_name"]}</b>: {row["address"]} (Lat: {row["latitude"]}, Lon: {row["longitude"]})</div>', 
-                        unsafe_allow_html=True
-                    )
-                    
-        # 2. Metric calculation
-        total_stops_count = len(opt_stops) - 1
-        total_distance = opt_stops[-1]["cumulative_distance_km"]
-        
-        # 3. Layout: Left = Folium Map, Right = Stats and sequence table
-        col1, col2 = st.columns([65, 35])
-        
-        with col1:
-            st.markdown("#### 🗺️ Snapped Road Network Route Loop")
-            m = folium.Map(location=[WAREHOUSE_LAT, WAREHOUSE_LON], zoom_start=11.5)
+        with st.container():
+            # 1. Bounding box coordinates validation
+            outside_beng = [s for s in opt_stops if not s.get("is_warehouse", False) and not s.get("is_bengaluru", True)]
+            if outside_beng:
+                st.warning(f"🚨 Found {len(outside_beng)} address coordinates outside the Bengaluru Bounding Box for this route!")
+                with st.expander("Show Out-Of-Bounds Addresses"):
+                    for row in outside_beng:
+                        st.markdown(
+                            f'<div class="flag-box-outside"><b>{row["customer_name"]}</b>: {row["address"]} (Lat: {row["latitude"]}, Lon: {row["longitude"]})</div>', 
+                            unsafe_allow_html=True
+                        )
+                        
+            # 2. Metric calculation
+            total_stops_count = len(opt_stops) - 1
+            total_distance = opt_stops[-1]["cumulative_distance_km"]
             
-            # A. Draw Depot marker
-            depot_icon = folium.DivIcon(
-                html="""
-                <div style="
-                    background-color: #EF4444;
-                    color: white;
-                    border: 2px solid white;
-                    border-radius: 50%;
-                    width: 30px;
-                    height: 30px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 14px;
-                    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-                ">🏠</div>
-                """
-            )
-            folium.Marker(
-                location=[WAREHOUSE_LAT, WAREHOUSE_LON],
-                icon=depot_icon,
-                popup="Bommasandra Depot (Warehouse Start/End)"
-            ).add_to(m)
+            # 3. Layout: Left = Folium Map, Right = Stats and sequence table
+            col1, col2 = st.columns([65, 35])
             
-            # B. Draw Numbered Customer Stop Markers (1 to N)
-            for stop in opt_stops:
-                if stop["is_warehouse"]:
-                    continue
+            with col1:
+                st.markdown("#### 🗺️ Snapped Road Network Route Loop")
+                m = folium.Map(location=[WAREHOUSE_LAT, WAREHOUSE_LON], zoom_start=11.5)
                 
-                seq = stop["sequence_number"]
-                badge_icon = folium.DivIcon(
-                    html=f"""
+                # A. Draw Depot marker
+                depot_icon = folium.DivIcon(
+                    html="""
                     <div style="
-                        background-color: #2563EB;
+                        background-color: #EF4444;
                         color: white;
                         border: 2px solid white;
                         border-radius: 50%;
-                        width: 24px;
-                        height: 24px;
+                        width: 30px;
+                        height: 30px;
                         display: flex;
                         align-items: center;
                         justify-content: center;
-                        font-size: 10px;
-                        font-weight: bold;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                    ">{seq}</div>
+                        font-size: 14px;
+                        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+                    ">🏠</div>
                     """
                 )
-                
-                popup_html = f"""
-                <div style="font-family: 'Outfit', sans-serif; font-size: 12px; width: 220px;">
-                    <b>Stop #{seq}</b><br/>
-                    <b>Customer:</b> {stop['customer_name']}<br/>
-                    <b>Invoice:</b> {stop['invoice_number']}<br/>
-                    <b>Address:</b> {stop['address']}<br/>
-                    <b>Phone:</b> {stop['mobile_number']}
-                </div>
-                """
-                
                 folium.Marker(
-                    location=[stop["latitude"], stop["longitude"]],
-                    icon=badge_icon,
-                    popup=folium.Popup(popup_html, max_width=250)
+                    location=[WAREHOUSE_LAT, WAREHOUSE_LON],
+                    icon=depot_icon,
+                    popup="Bommasandra Depot (Warehouse Start/End)"
                 ).add_to(m)
                 
-            # C. Draw Snapped Road Route geometry line
-            if path_coords:
-                folium.PolyLine(
-                    locations=path_coords,
-                    color="#2563EB",
-                    weight=5,
-                    opacity=0.8
-                ).add_to(m)
-            else:
-                straight_coords = [[s["latitude"], s["longitude"]] for s in opt_stops]
-                folium.PolyLine(
-                    locations=straight_coords,
-                    color="#EF4444",
-                    weight=3,
-                    opacity=0.5,
-                    dash_array='5,5'
-                ).add_to(m)
+                # B. Draw Numbered Customer Stop Markers (1 to N)
+                for stop in opt_stops:
+                    if stop["is_warehouse"]:
+                        continue
+                    
+                    seq = stop["sequence_number"]
+                    badge_icon = folium.DivIcon(
+                        html=f"""
+                        <div style="
+                            background-color: #2563EB;
+                            color: white;
+                            border: 2px solid white;
+                            border-radius: 50%;
+                            width: 24px;
+                            height: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-size: 10px;
+                            font-weight: bold;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        ">{seq}</div>
+                        """
+                    )
+                    
+                    popup_html = f"""
+                    <div style="font-family: 'Outfit', sans-serif; font-size: 12px; width: 220px;">
+                        <b>Stop #{seq}</b><br/>
+                        <b>Customer:</b> {stop['customer_name']}<br/>
+                        <b>Invoice:</b> {stop['invoice_number']}<br/>
+                        <b>Address:</b> {stop['address']}<br/>
+                        <b>Phone:</b> {stop['mobile_number']}
+                    </div>
+                    """
+                    
+                    folium.Marker(
+                        location=[stop["latitude"], stop["longitude"]],
+                        icon=badge_icon,
+                        popup=folium.Popup(popup_html, max_width=250)
+                    ).add_to(m)
+                    
+                # C. Draw Snapped Road Route geometry line
+                if path_coords:
+                    folium.PolyLine(
+                        locations=path_coords,
+                        color="#2563EB",
+                        weight=5,
+                        opacity=0.8
+                    ).add_to(m)
+                else:
+                    straight_coords = [[s["latitude"], s["longitude"]] for s in opt_stops]
+                    folium.PolyLine(
+                        locations=straight_coords,
+                        color="#EF4444",
+                        weight=3,
+                        opacity=0.5,
+                        dash_array='5,5'
+                    ).add_to(m)
+                    
+                # Embed Folium map into Streamlit
+                st_folium(m, width="100%", height=500, key=f"map_{selected_route_id}", returned_objects=[])
                 
-            # Embed Folium map into Streamlit
-            st_folium(m, width="100%", height=500, key=f"map_{selected_route_id}", returned_objects=[])
-            
-        with col2:
-            st.markdown("#### 📊 Route Metrics & Export")
-            
-            m_col1, m_col2 = st.columns(2)
-            with m_col1:
+            with col2:
+                st.markdown("#### 📊 Route Metrics & Export")
+                
+                m_col1, m_col2 = st.columns(2)
+                with m_col1:
+                    st.markdown(
+                        f'<div class="metric-card"><div class="metric-value">{total_stops_count}</div><div class="metric-label">Stops</div></div>', 
+                        unsafe_allow_html=True
+                    )
+                with m_col2:
+                    st.markdown(
+                        f'<div class="metric-card"><div class="metric-value">{total_distance} <span style="font-size:0.8rem">km</span></div><div class="metric-label">Distance</div></div>', 
+                        unsafe_allow_html=True
+                    )
+                    
+                st.markdown("<br/>", unsafe_allow_html=True)
+                
+                # Exporters
+                pdf_bytes = generate_pdf_trip_sheet(opt_stops, selected_route_id)
+                excel_bytes = generate_excel_manifest(opt_stops)
+                
+                url_coords = [f"{stop['latitude']},{stop['longitude']}" for stop in opt_stops]
+                maps_url = "https://www.google.com/maps/dir/" + "/".join(url_coords)
+                
+                st.markdown("##### 📥 Export Deliverables")
+                
+                st.download_button(
+                    label="📄 Download Mobile Driver Trip Sheet (PDF)",
+                    data=pdf_bytes,
+                    file_name=f"trip_sheet_route_{selected_route_id}.pdf",
+                    mime="application/pdf",
+                    use_container_width=True
+                )
+                
+                st.download_button(
+                    label="📊 Download Dispatch Manifest (Excel)",
+                    data=excel_bytes,
+                    file_name=f"manifest_route_{selected_route_id}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
+                )
+                
                 st.markdown(
-                    f'<div class="metric-card"><div class="metric-value">{total_stops_count}</div><div class="metric-label">Stops</div></div>', 
+                    f'<a href="{maps_url}" target="_blank"><button style="width:100%; border:none; background-color:#10B981; color:white; font-size:14px; font-weight:bold; padding:10px; border-radius:5px; cursor:pointer;">🗺️ OPEN MULTI-STOP NAVIGATION URL</button></a>',
                     unsafe_allow_html=True
                 )
-            with m_col2:
-                st.markdown(
-                    f'<div class="metric-card"><div class="metric-value">{total_distance} <span style="font-size:0.8rem">km</span></div><div class="metric-label">Distance</div></div>', 
-                    unsafe_allow_html=True
-                )
                 
-            st.markdown("<br/>", unsafe_allow_html=True)
-            
-            # Exporters
-            pdf_bytes = generate_pdf_trip_sheet(opt_stops, selected_route_id)
-            excel_bytes = generate_excel_manifest(opt_stops)
-            
-            url_coords = [f"{stop['latitude']},{stop['longitude']}" for stop in opt_stops]
-            maps_url = "https://www.google.com/maps/dir/" + "/".join(url_coords)
-            
-            st.markdown("##### 📥 Export Deliverables")
-            
-            st.download_button(
-                label="📄 Download Mobile Driver Trip Sheet (PDF)",
-                data=pdf_bytes,
-                file_name=f"trip_sheet_route_{selected_route_id}.pdf",
-                mime="application/pdf",
-                use_container_width=True
-            )
-            
-            st.download_button(
-                label="📊 Download Dispatch Manifest (Excel)",
-                data=excel_bytes,
-                file_name=f"manifest_route_{selected_route_id}.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                use_container_width=True
-            )
-            
-            st.markdown(
-                f'<a href="{maps_url}" target="_blank"><button style="width:100%; border:none; background-color:#10B981; color:white; font-size:14px; font-weight:bold; padding:10px; border-radius:5px; cursor:pointer;">🗺️ OPEN MULTI-STOP NAVIGATION URL</button></a>',
-                unsafe_allow_html=True
-            )
-            
-            # Detailed Stop sequence Table display
-            st.markdown("<br/>##### 📋 Sequence Stop Details", unsafe_allow_html=True)
-            
-            details_list = []
-            for s in opt_stops:
-                stop_seq = str(s["sequence_number"])
-                if s["is_warehouse"]:
-                    stop_seq = "DEPOT" if s["sequence_number"] == 0 else "RETURN"
-                details_list.append({
-                    "Stop": stop_seq,
-                    "Customer Name": s["customer_name"],
-                    "Invoice": s["invoice_number"],
-                    "Cumulative Km": s["cumulative_distance_km"]
-                })
-            st.dataframe(pd.DataFrame(details_list), use_container_width=True, hide_index=True)
+                # Detailed Stop sequence Table display
+                st.markdown("<br/>##### 📋 Sequence Stop Details", unsafe_allow_html=True)
+                
+                details_list = []
+                for s in opt_stops:
+                    stop_seq = str(s["sequence_number"])
+                    if s["is_warehouse"]:
+                        stop_seq = "DEPOT" if s["sequence_number"] == 0 else "RETURN"
+                    details_list.append({
+                        "Stop": stop_seq,
+                        "Customer Name": s["customer_name"],
+                        "Invoice": s["invoice_number"],
+                        "Cumulative Km": s["cumulative_distance_km"]
+                    })
+                st.dataframe(pd.DataFrame(details_list), use_container_width=True, hide_index=True)
